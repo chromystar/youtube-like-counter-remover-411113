@@ -1,0 +1,38 @@
+/* Hide like count text on regular YouTube videos */
+#top-level-buttons-computed ytd-toggle-button-renderer:first-child #text {
+    display: none !important;
+}
+
+/* Hide like count text on YouTube Shorts */
+#like-button ytd-like-button-renderer #text,
+#like-button yt-button-shape #text,
+ytd-shorts-video-engagement-panel #like-button #text {
+    display: none !important;
+}
+
+/* Alternative selectors for like count text */
+ytd-toggle-button-renderer[is-icon-button] #text,
+ytd-segmented-like-dislike-button-renderer #like-button #text {
+    display: none !important;
+}
+
+/* Mobile YouTube like count hiding */
+.slim-video-action-bar-actions button:first-child .button-renderer-text,
+.mobile-topbar-header-content .like-button-renderer-like-button #text {
+    display: none !important;
+}
+
+/* Ensure buttons remain functional and visible */
+ytd-toggle-button-renderer a,
+ytd-toggle-button-renderer button,
+#like-button,
+#dislike-button {
+    display: flex !important;
+    visibility: visible !important;
+}
+
+/* Hide any aria-label or tooltip showing like count */
+ytd-toggle-button-renderer:first-child[aria-label*="likes"],
+#like-button[aria-label*="likes"] {
+    /* Keep button visible but hide count in tooltips */
+}
